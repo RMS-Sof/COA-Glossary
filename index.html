@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Organization &amp; Architecture Glossary</title>
+<meta name="claude:search" content="A searchable glossary of Computer Organization and Architecture concepts, grouped into clusters such as CPU, memory, pipelining and I/O. A left panel navigates clusters and terms. Also useful as a COA revision sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Serif&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f7f6;--ink:#17231f;--line:#c9d4cf;--nav:#10392f;--navink:#e4efea;--cu:#a85a24;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101715;--ink:#e1ebe7;--line:#2c3d37;--nav:#0b2a22;--cu:#e59a60;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101715;--ink:#e1ebe7;--line:#2c3d37;--nav:#0b2a22;--cu:#e59a60;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+nav{position:fixed;top:0;bottom:0;left:0;width:270px;overflow:auto;background:var(--nav);color:var(--navink);padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
+input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+details{margin-top:10px;border-left:3px solid #d08a54;padding-left:10px}
+summary{cursor:pointer;font-weight:500}
+nav a{display:block;color:inherit;text-decoration:none;font-size:14px;padding:2px 0 2px 12px}
+nav a:hover{text-decoration:underline}
+main{margin-left:270px;padding:28px clamp(16px,4vw,48px);max-width:1180px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 6px}
+h2{margin:40px 0 0;padding-bottom:6px;border-bottom:3px solid var(--cu)}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:0 32px;margin:0}
+dl div{padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700;color:var(--cu)}dd{margin:2px 0 0;font-family:'IBM Plex Serif',Georgia,serif;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:760px){nav{position:static;width:auto;max-height:45vh}main{margin:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Concept clusters"><input id="q" type="search" placeholder="Search concepts" aria-label="Search concepts"><div id="menu"></div></nav>
+<main><h1>Computer Organization &amp; Architecture</h1><p id="count" aria-live="polite"></p><div id="list"></div></main>
+<script>
+const data={
+"Fundamentals":`Computer architecture|The attributes of a system visible to the programmer, such as the instruction set, data types and addressing modes. It defines what the machine does.
+Computer organization|The operational units and their interconnections that implement the architecture. It covers how the machine does it, including control signals and memory technology.
+Von Neumann architecture|A stored-program design where instructions and data share one memory and bus. That shared path limits throughput, known as the von Neumann bottleneck.
+Harvard architecture|A design with separate memories and buses for instructions and data. Both can be accessed at once, so it is common in DSPs and in split L1 caches.
+System bus|The shared set of lines linking CPU, memory and I/O. It consists of data, address and control buses.
+Clock cycle|The basic timing interval that synchronizes processor operations. Clock rate is the number of cycles per second, measured in hertz.
+Flynn's taxonomy|A classification by instruction and data streams: SISD, SIMD, MISD and MIMD. It is widely used to describe parallel machines.`,
+"Data representation & arithmetic":`Two's complement|The standard way to represent signed integers: invert the bits and add 1 to negate. It has a single zero and uses the same adder for signed and unsigned values.
+IEEE 754|The floating-point standard using sign, biased exponent and fraction fields. Single precision uses 32 bits and double precision 64.
+Endianness|The order in which the bytes of a word are stored. Little-endian puts the least significant byte at the lowest address; big-endian does the reverse.
+Overflow|A result that falls outside the representable range. In signed addition it occurs when two operands of the same sign give a result of the opposite sign.
+Carry-lookahead adder|A fast adder that computes carries in parallel from generate and propagate signals. It avoids the delay of a ripple-carry chain.
+Booth's algorithm|A method for multiplying signed two's complement numbers. It recodes runs of 1s to reduce the number of additions.
+Restoring and non-restoring division|Shift-and-subtract methods for binary division. Restoring adds the divisor back after a negative result; non-restoring corrects it in the next step.`,
+"CPU & control unit":`Arithmetic logic unit (ALU)|The combinational circuit that performs arithmetic and logical operations. It also sets status flags such as zero, carry and overflow.
+Registers|Small, very fast storage inside the CPU. They hold operands, addresses and intermediate results.
+Program counter|The register holding the address of the next instruction to fetch. Branches and calls change its value.
+Instruction register|The register holding the instruction currently being executed. The control unit decodes its fields.
+Datapath|The registers, ALU, multiplexers and buses through which data flows. The control unit directs it.
+Instruction cycle|The repeated sequence of fetch, decode, execute and write-back. Interrupts are usually checked between instructions.
+Micro-operation|An elementary register-level step, such as moving the PC into the address register. One instruction consists of several of them.
+Hardwired control|Control signals generated directly by logic circuits. It is fast but hard to modify, and typical of RISC designs.
+Microprogrammed control|Control signals read from microinstructions in a control memory. It is flexible and easier to extend, but usually slower.`,
+"Instruction set architecture":`Instruction set architecture (ISA)|The contract between hardware and software: instructions, registers, data types and memory model. Examples include x86, ARM and RISC-V.
+Instruction format|The layout of opcode and operand fields in an instruction. It may be fixed or variable in length.
+Addressing modes|Rules for locating an operand, such as immediate, direct, indirect, register and indexed. They trade flexibility against decoding complexity.
+RISC|A design with simple, mostly fixed-length instructions and load/store memory access. This makes pipelining easier.
+CISC|A design with many complex, variable-length instructions that can operate on memory directly. It gives denser code but harder decoding.
+Stack organization|Operands are held in a last-in, first-out structure accessed through a stack pointer. Zero-address instructions use it implicitly.
+Subroutine call|A transfer to a procedure that saves the return address in a register or on the stack. Return restores it to the program counter.`,
+"Pipelining & parallelism":`Pipelining|Overlapping the stages of several instructions, like an assembly line. It raises throughput without shortening any single instruction.
+Structural hazard|A stall caused when two instructions need the same hardware at once. Duplicating resources removes it.
+Data hazard|A dependency where an instruction needs a result not yet written. Types are RAW, WAR and WAW.
+Control hazard|Uncertainty about the next instruction after a branch. It is reduced by prediction or delayed branching.
+Operand forwarding|Passing a result straight from one pipeline stage to another, bypassing the register file. It removes many data hazard stalls.
+Branch prediction|Guessing a branch outcome so fetching can continue. A wrong guess forces the pipeline to be flushed.
+Superscalar processor|A CPU that issues more than one instruction per cycle using multiple execution units.
+Out-of-order execution|Running instructions as soon as their operands are ready rather than in program order. Results are committed in order.
+Multicore processor|Several processor cores on one chip, each able to run its own thread. They often share a last-level cache.`,
+"Memory hierarchy":`Memory hierarchy|Layers from registers to cache, main memory and storage. Each lower level is larger, cheaper per bit and slower.
+Locality of reference|Programs tend to reuse recent data (temporal) and nearby addresses (spatial). Caches depend on this.
+SRAM and DRAM|SRAM uses flip-flops and is fast and costly, so it builds caches. DRAM uses capacitors, needs refreshing and forms main memory.
+Cache memory|A small fast memory holding recently used blocks. A hit is served from cache; a miss goes to a lower level.
+Cache mapping|How memory blocks are placed: direct, fully associative or set-associative. It balances speed against conflict misses.
+Replacement policy|The rule for choosing which block to evict, such as LRU, FIFO or random.
+Write-through and write-back|Write-through updates memory on every write. Write-back updates it only when a modified block is evicted.
+Cache coherence|Keeping copies of shared data consistent across cores. Protocols such as MESI track the state of each line.
+Virtual memory|An abstraction giving each process its own large address space. Pages not in RAM are kept on disk.
+Translation lookaside buffer (TLB)|A small cache of recent virtual-to-physical page translations. It avoids reading the page table on every access.
+Memory interleaving|Spreading consecutive addresses across memory modules. This allows overlapping accesses and higher bandwidth.`,
+"Input/output":`I/O interface|Hardware that connects a peripheral to the system bus. It handles control, status, data buffering and timing differences.
+Memory-mapped and isolated I/O|Memory-mapped I/O shares the address space with memory. Isolated I/O uses a separate space and special instructions.
+Programmed I/O|The CPU repeatedly checks device status and moves each data item itself. It is simple but wastes processor time.
+Interrupt|A signal that makes the CPU suspend its program and run a service routine. It avoids constant polling.
+Direct memory access (DMA)|A controller transfers blocks between a device and memory without the CPU moving each word. The CPU is interrupted on completion.
+Bus arbitration|Deciding which device controls the bus when several request it. Methods include daisy chaining, polling and independent request.`,
+"Performance":`CPU time|Instruction count × CPI × clock cycle time. It is the basic performance equation.
+CPI|The average number of clock cycles per instruction. Its inverse is IPC, instructions per cycle.
+MIPS rating|Millions of instructions executed per second. It can mislead when comparing different instruction sets.
+Throughput and latency|Throughput is work completed per unit time. Latency is the time to finish one task.
+Amdahl's law|Speedup is 1 / ((1 − p) + p/s), where fraction p is made s times faster. The unimproved part limits the gain.
+Average memory access time|Hit time + miss rate × miss penalty. It summarizes cache effectiveness.`};
+const $=s=>document.querySelector(s);let n=0,menu='',list='';
+Object.entries(data).forEach(([c,t],i)=>{
+const terms=t.split('\n').map(l=>[...l.split('|'),'t'+n++]);
+menu+=`<details data-c="${i}"><summary>${c} (${terms.length})</summary><a href="#c${i}">View cluster</a>${terms.map(([a,,id])=>`<a href="#${id}">${a}</a>`).join('')}</details>`;
+list+=`<section id="c${i}" data-c="${i}"><h2>${c}</h2><dl>${terms.map(([a,d,id])=>`<div id="${id}"><dt>${a}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`;});
+$('#menu').innerHTML=menu;$('#list').innerHTML=list;
+const total=n+' concepts in '+Object.keys(data).length+' clusters';$('#count').textContent=total;
+$('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let found=0;
+document.querySelectorAll('dl>div').forEach(d=>{const ok=d.textContent.toLowerCase().includes(v);d.hidden=!ok;if(ok)found++;$(`nav a[href="#${d.id}"]`).hidden=!ok});
+document.querySelectorAll('section,details').forEach(x=>{const c=x.dataset.c;x.hidden=!$(`section[data-c="${c}"] dl>div:not([hidden])`);if(x.open!==undefined)x.open=!!v});
+$('#count').textContent=v?(found?found+' matching concepts':'No matches. Try a shorter term.'):total};
+</script>
+</body>
+</html>
